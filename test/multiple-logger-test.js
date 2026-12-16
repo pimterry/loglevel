@@ -240,6 +240,19 @@ define(['test/test-helpers'], function(testHelpers) {
                 expect(newLogger).toBeAtLevel("ERROR");
             });
 
+            it(typeof Symbol !== "undefined", "rebuilds child loggers named with symbols", function(log) {
+                log.setLevel("TRACE");
+                var inheritedLogger = log.getLogger(Symbol("inherited"));
+                var configuredLogger = log.getLogger(Symbol("configured"));
+                configuredLogger.setLevel("DEBUG", false);
+
+                log.setLevel("ERROR");
+                log.rebuild();
+
+                expect(inheritedLogger).toBeAtLevel("ERROR");
+                expect(configuredLogger).toBeAtLevel("DEBUG");
+            });
+
             it("should not change a child's persisted level", function(log) {
                 testHelpers.setStoredLevel("ERROR", "newLogger");
 
