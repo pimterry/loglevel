@@ -37,6 +37,9 @@ module.exports = function (grunt) {
             }
         },
         jasmine: {
+            options: {
+                version: '5.13.0'
+            },
             requirejs: {
                 src: [],
                 options: {
